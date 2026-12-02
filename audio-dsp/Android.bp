@@ -1,0 +1,17 @@
+// A.35 DSP binaries; these are Hexagon code, not ARM shared libraries.
+prebuilt_rfsa {
+    name: "pbam00_dsp_dirac",
+    vendor: true,
+    src: "proprietary/capi_v2_dirac.so.1",
+    filename: "capi_v2_dirac.so.1",
+    sub_dir: "adsp",
+}
+
+prebuilt_rfsa {
+    name: "pbam00_dsp_dirac_resource",
+    vendor: true,
+    src: "proprietary/dirac_resource.dar",
+    filename: "dirac_resource.dar",
+    sub_dir: "adsp",
+}
+

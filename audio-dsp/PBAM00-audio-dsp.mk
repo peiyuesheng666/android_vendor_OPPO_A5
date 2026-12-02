@@ -1,0 +1,1 @@
+PRODUCT_PACKAGES += pbam00_dsp_dirac pbam00_dsp_dirac_resource
