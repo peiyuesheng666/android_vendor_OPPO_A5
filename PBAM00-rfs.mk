@@ -44,4 +44,4 @@ PRODUCT_PACKAGES += rfs_msm_slpi_ramdumps_symlink
 PRODUCT_PACKAGES += rfs_msm_slpi_readonly_firmware_symlink
 PRODUCT_PACKAGES += rfs_msm_slpi_readwrite_symlink
 PRODUCT_PACKAGES += rfs_msm_slpi_shared_symlink
-PRODUCT_COPY_FILES += device/oppo/PBAM00/rfs/init.pbam00.rfs.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.pbam00.rfs.rc
+PRODUCT_COPY_FILES += device/oppo/PBAM00/configs/rfs/init.pbam00.rfs.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.pbam00.rfs.rc

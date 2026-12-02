@@ -8,5 +8,5 @@ cc_library_static {
     whole_static_libs: ["libcrypto_static"],
     stl: "none",
     system_shared_libs: [],
-    visibility: ["//device/oppo/PBAM00/bootinit"],
+    visibility: ["//device/oppo/PBAM00/src/bootinit"],
 }

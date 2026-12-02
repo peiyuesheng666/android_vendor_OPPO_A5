@@ -23855,7 +23855,7 @@
     [
       "gralloc-2-0",
       "use A5 allocator4 init fragment",
-      "device/oppo/PBAM00/graphics4/vendor.qti.hardware.display.allocator-service.rc"
+      "device/oppo/PBAM00/src/graphics4/vendor.qti.hardware.display.allocator-service.rc"
     ],
     [
       "wifi_hal_legacy",
