@@ -1,0 +1,12 @@
+// SPDX-License-Identifier: Apache-2.0
+// A5 first-stage init only. This preserves the real BoringSSL static objects
+// through its existing //vendor:__subpackages__ visibility, without changing
+// shared source visibility or introducing another implementation.
+cc_library_static {
+    name: "libpbam00_boot_crypto",
+    ramdisk_available: true,
+    whole_static_libs: ["libcrypto_static"],
+    stl: "none",
+    system_shared_libs: [],
+    visibility: ["//device/oppo/PBAM00/bootinit"],
+}
