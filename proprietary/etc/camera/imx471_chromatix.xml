@@ -1,0 +1,292 @@
+<!--
+  Copyright (c) 2016 Qualcomm Technologies, Inc.
+  All Rights Reserved.
+  Confidential and Proprietary - Qualcomm Technologies, Inc.
+-->
+
+<!--
+CommonChromatixInfo:
+	CommonChromatixInfo is the information about chromatix needed for
+		various use cases.
+	Ex:- Preview, Snapshot, ZSL, HFR, HDR, Video, Liveshot for ISP, CPP,
+		3A and SW PostProc.
+	Entries in this node are common for all sensor modes.
+
+ResolutionChromatixInfo:
+	ResolutionChromatixInfo is the information about chromatix needed for
+		various use cases.
+	Ex:- Preview, Snapshot, ZSL, HFR, HDR, Video, Liveshot for ISP, CPP,
+		3A and SW PostProc.
+	Entries in this node are specific to sensor resolution.
+
+ChromatixName:
+	Contains the list of chromatix names for all modules.
+	special_mode_mask:
+		It is the bit mask for special modes, which is used for
+			chromatix selection.
+		Special modes can be any mode that needs a special chromatix.
+		Ex:- scene mode, DZOOM mode, OIS capture mode, flash mode
+		This is applicable for CommonChromatixInfo and
+			ResolutionChromatixInfo.
+		special_mode_mask="0" means none of the special modes are
+			selected.
+	sensor_resolution_index:
+		It is the sensor resolution index for which chromatix libraries
+			will be choosen.
+		It is applicable only in ResolutionChromatixInfo.
+
+ISPCommon :
+	Common tuning library name for ISP
+ISPPreview :
+	Preview tuning library name for ISP
+ISPSnapshot :
+	Snapshot tuning library name for ISP
+CPPCommon :
+	Common tuning library name for CPP
+CPPPreview :
+	Preview tuning library name for CPP
+CPPSnapshot :
+	Snapshot tuning library name for CPP
+CPPLiveshot :
+	Liveshot tuning library name for CPP
+PostProc :
+	Tuning library name for postproc module
+A3Preview :
+	Preview tuning library for 3A
+A3Video :
+	Video tuning library for 3A
+
+Order of Resolution Pick:
+	Assume the current sensor mode is "r" and special mode mask is "s".
+	Chromatix for a module and type is choosen in this order till we find a
+		valid chroamtix file name or else NULL is returned.
+	1) From ResolutionChromatixInfo node for which sensor_resolution_index
+		is "r" and special_mode_mask is "s".
+	2) From CommonChromatixInfo node for which special_mode_mask is "s".
+	3) From ResolutionChromatixInfo node for which sensor_resolution_index
+		is "r" and special_mode_mask is "0".
+	4) From CommonChromatixInfo node for which special_mode_mask is "0".
+	5) NULL is returned if we dont find in any of the above cases.
+
+special_mode_mask values:
+	SENSOR_SPECIAL_MODE_NONE = 0,
+	SENSOR_SPECIAL_MODE_FLASH = 1,
+	SENSOR_SPECIAL_MODE_ZOOM_UPSCALE = 2,
+	SENSOR_SPECIAL_MODE_ZOOM_DOWNSCALE = 4,
+	SENSOR_SPECIAL_MODE_OIS_CAPTURE = 8,
+-->
+
+<ChromatixConfigurationRoot>
+  <CommonChromatixInfo>
+    <ChromatixName special_mode_mask="0">
+      <ISPCommon>imx471_common</ISPCommon>
+      <PostProc>imx471_postproc</PostProc>
+    </ChromatixName>
+  </CommonChromatixInfo>
+  <ResolutionChromatixInfo>
+    <ChromatixName sensor_resolution_index="0" special_mode_mask="0">
+      <ISPPreview>imx471_snapshot</ISPPreview>
+      <ISPSnapshot>imx471_snapshot</ISPSnapshot>
+      <ISPVideo>imx471_snapshot</ISPVideo>
+      <CPPPreview>imx471_cpp_preview</CPPPreview>
+      <CPPSnapshot>imx471_cpp_snapshot</CPPSnapshot>
+      <CPPVideo>imx471_cpp_video</CPPVideo>
+      <CPPLiveshot>imx471_cpp_liveshot</CPPLiveshot>
+      <A3Preview>imx471_fullsize_preview_3a</A3Preview>
+      <A3Video>imx471_fullsize_video_3a</A3Video>
+      <CPPCustom>imx471_cpp_snapshot_4m_multiframe</CPPCustom>
+      <CPPLess>imx471_cpp_snapshot_4m_multiframe_less</CPPLess>
+    </ChromatixName>
+    <ChromatixName sensor_resolution_index="1" special_mode_mask="0">
+      <ISPPreview>imx471_snapshot</ISPPreview>
+      <ISPSnapshot>imx471_snapshot</ISPSnapshot>
+      <ISPVideo>imx471_snapshot</ISPVideo>
+      <CPPPreview>imx471_cpp_preview</CPPPreview>
+      <CPPSnapshot>imx471_cpp_snapshot_4m</CPPSnapshot>
+      <CPPVideo>imx471_cpp_video</CPPVideo>
+      <CPPLiveshot>imx471_cpp_liveshot</CPPLiveshot>
+      <CPPHdr>imx471_cpp_snapshot_4m_hdr</CPPHdr>
+      <CPPSkinFaceHDR>imx471_cpp_snapshot_4m_hdr_face</CPPSkinFaceHDR>
+      <A3Preview>imx471_default_preview_3a</A3Preview>
+      <A3Video>imx471_default_video_3a</A3Video>
+      <CPPCustom>imx471_cpp_snapshot_4m_multiframe</CPPCustom>
+      <CPPLess>imx471_cpp_snapshot_4m_multiframe_less</CPPLess>
+      <CPPSingleFlash>imx471_cpp_snapshot_4m_flash</CPPSingleFlash>
+      <CPPMultiFlash>imx471_cpp_snapshot_4m_multiframe_fb</CPPMultiFlash>
+    </ChromatixName>
+	    <ChromatixName sensor_resolution_index="2" special_mode_mask="0">
+      <ISPPreview>imx471_snapshot</ISPPreview>
+      <ISPSnapshot>imx471_snapshot</ISPSnapshot>
+      <ISPVideo>imx471_snapshot</ISPVideo>
+      <CPPPreview>imx471_cpp_preview</CPPPreview>
+      <CPPSnapshot>imx471_cpp_snapshot_4m</CPPSnapshot>
+      <CPPVideo>imx471_cpp_video</CPPVideo>
+      <CPPLiveshot>imx471_cpp_liveshot</CPPLiveshot>
+      <CPPHdr>imx471_cpp_snapshot_4m_hdr</CPPHdr>
+      <CPPSkinFaceHDR>imx471_cpp_snapshot_4m_hdr_face</CPPSkinFaceHDR>
+      <A3Preview>imx471_default_preview_3a</A3Preview>
+      <A3Video>imx471_default_video_3a</A3Video>
+      <CPPCustom>imx471_cpp_snapshot_4m_multiframe</CPPCustom>
+      <CPPLess>imx471_cpp_snapshot_4m_multiframe_less</CPPLess>
+      <CPPSingleFlash>imx471_cpp_snapshot_4m_flash</CPPSingleFlash>
+      <CPPMultiFlash>imx471_cpp_snapshot_4m_multiframe_fb</CPPMultiFlash>
+    </ChromatixName>
+	    <ChromatixName sensor_resolution_index="3" special_mode_mask="0">
+      <ISPPreview>imx471_snapshot</ISPPreview>
+      <ISPSnapshot>imx471_snapshot</ISPSnapshot>
+      <ISPVideo>imx471_snapshot</ISPVideo>
+      <CPPPreview>imx471_cpp_preview</CPPPreview>
+      <CPPSnapshot>imx471_cpp_snapshot_4m</CPPSnapshot>
+      <CPPVideo>imx471_cpp_video</CPPVideo>
+      <CPPLiveshot>imx471_cpp_liveshot</CPPLiveshot>
+      <CPPHdr>imx471_cpp_snapshot_4m_hdr</CPPHdr>
+      <CPPSkinFaceHDR>imx471_cpp_snapshot_4m_hdr_face</CPPSkinFaceHDR>
+      <A3Preview>imx471_default_preview_3a</A3Preview>
+      <A3Video>imx471_default_video_3a</A3Video>
+      <CPPCustom>imx471_cpp_snapshot_4m_multiframe</CPPCustom>
+      <CPPLess>imx471_cpp_snapshot_4m_multiframe_less</CPPLess>
+      <CPPSingleFlash>imx471_cpp_snapshot_4m_flash</CPPSingleFlash>
+      <CPPMultiFlash>imx471_cpp_snapshot_4m_multiframe_fb</CPPMultiFlash>
+    </ChromatixName>
+	    <ChromatixName sensor_resolution_index="4" special_mode_mask="0">
+      <ISPPreview>imx471_snapshot</ISPPreview>
+      <ISPSnapshot>imx471_snapshot</ISPSnapshot>
+      <ISPVideo>imx471_snapshot</ISPVideo>
+      <CPPPreview>imx471_cpp_preview</CPPPreview>
+      <CPPSnapshot>imx471_cpp_snapshot_4m</CPPSnapshot>
+      <CPPVideo>imx471_cpp_video</CPPVideo>
+      <CPPLiveshot>imx471_cpp_liveshot</CPPLiveshot>
+      <CPPHdr>imx471_cpp_snapshot_4m_hdr</CPPHdr>
+      <CPPSkinFaceHDR>imx471_cpp_snapshot_4m_hdr_face</CPPSkinFaceHDR>
+      <A3Preview>imx471_default_preview_3a</A3Preview>
+      <A3Video>imx471_default_video_3a</A3Video>
+      <CPPCustom>imx471_cpp_snapshot_4m_multiframe</CPPCustom>
+      <CPPLess>imx471_cpp_snapshot_4m_multiframe_less</CPPLess>
+      <CPPSingleFlash>imx471_cpp_snapshot_4m_flash</CPPSingleFlash>
+      <CPPMultiFlash>imx471_cpp_snapshot_4m_multiframe_fb</CPPMultiFlash>
+    </ChromatixName>
+    <ChromatixName sensor_resolution_index="0" special_mode_mask="OPPO_ENGINEER_MODE">
+      <ISPPreview>imx471_snapshot_engineermode</ISPPreview>
+      <ISPSnapshot>imx471_snapshot_engineermode</ISPSnapshot>
+      <ISPCommon>imx471_common_engineermode_fullsize</ISPCommon>
+      <A3Preview>imx471_engineermode_zsl_preview_3a</A3Preview>
+    </ChromatixName>
+    <ChromatixName sensor_resolution_index="1" special_mode_mask="OPPO_ENGINEER_MODE">
+      <ISPPreview>imx471_snapshot_engineermode</ISPPreview>
+      <ISPSnapshot>imx471_snapshot_engineermode</ISPSnapshot>
+      <ISPCommon>imx471_common_engineermode_binning</ISPCommon>
+      <A3Preview>imx471_engineermode_binning_preview_3a</A3Preview>
+    </ChromatixName>
+    <ChromatixName sensor_resolution_index="0" special_mode_mask="OPPO_FB_ENABLE">
+      <ISPPreview>imx471_snapshot_fb</ISPPreview>
+      <ISPSnapshot>imx471_snapshot_fb</ISPSnapshot>
+      <ISPVideo>imx471_snapshot_fb</ISPVideo>
+      <CPPPreview>imx471_cpp_preview_fb</CPPPreview>
+      <CPPSnapshot>imx471_cpp_snapshot_fb</CPPSnapshot>
+      <CPPVideo>imx471_cpp_video</CPPVideo>
+      <CPPLiveshot>imx471_cpp_liveshot</CPPLiveshot>
+      <A3Preview>imx471_fullsize_preview_3a_fb</A3Preview>
+      <A3Video>imx471_fullsize_video_3a</A3Video>
+      <CPPCustom>imx471_cpp_snapshot_4m_multiframe_fb</CPPCustom>
+      <CPPLess>imx471_cpp_snapshot_4m_multiframe_fb_less</CPPLess>
+    </ChromatixName>
+    <ChromatixName sensor_resolution_index="1" special_mode_mask="OPPO_FB_ENABLE">
+      <ISPPreview>imx471_snapshot_fb</ISPPreview>
+      <ISPSnapshot>imx471_snapshot_fb</ISPSnapshot>
+      <ISPVideo>imx471_snapshot_fb</ISPVideo>
+      <CPPPreview>imx471_cpp_preview_fb</CPPPreview>
+      <CPPSnapshot>imx471_cpp_snapshot_4m_fb</CPPSnapshot>
+      <CPPVideo>imx471_cpp_video</CPPVideo>
+      <CPPLiveshot>imx471_cpp_liveshot</CPPLiveshot>
+      <A3Preview>imx471_default_preview_3a_fb</A3Preview>
+      <A3Video>imx471_fullsize_video_3a</A3Video>
+      <CPPCustom>imx471_cpp_snapshot_4m_multiframe_fb</CPPCustom>
+      <CPPLess>imx471_cpp_snapshot_4m_multiframe_fb_less</CPPLess>
+      <CPPSingleFlash>imx471_cpp_snapshot_4m_flash</CPPSingleFlash>
+      <CPPMultiFlash>imx471_cpp_snapshot_4m_multiframe_fb</CPPMultiFlash>
+    </ChromatixName>
+    <ChromatixName sensor_resolution_index="1" special_mode_mask="OPPO_WECHAT">
+      <ISPPreview>imx471_snapshot_wchat</ISPPreview>
+      <ISPSnapshot>imx471_snapshot_wchat</ISPSnapshot>
+      <ISPVideo>imx471_snapshot_wchat</ISPVideo>
+      <CPPPreview>imx471_cpp_preview_480p</CPPPreview>
+      <CPPSnapshot>imx471_cpp_snapshot_4m</CPPSnapshot>
+      <CPPVideo>imx471_cpp_preview_480p</CPPVideo>
+      <CPPLiveshot>imx471_cpp_liveshot</CPPLiveshot>
+      <A3Preview>imx471_default_preview_3a_wchat</A3Preview>
+      <A3Video>imx471_default_preview_3a_wchat</A3Video>
+      <CPPCustom>imx471_cpp_snapshot_4m_multiframe</CPPCustom>
+    </ChromatixName>
+    <ChromatixName sensor_resolution_index="1" special_mode_mask="OPPO_QQ">
+      <ISPPreview>imx471_snapshot_wchat</ISPPreview>
+      <ISPSnapshot>imx471_snapshot_wchat</ISPSnapshot>
+      <ISPVideo>imx471_snapshot_wchat</ISPVideo>
+      <CPPPreview>imx471_cpp_preview_480p</CPPPreview>
+      <CPPSnapshot>imx471_cpp_snapshot_4m</CPPSnapshot>
+      <CPPVideo>imx471_cpp_preview_480p</CPPVideo>
+      <CPPLiveshot>imx471_cpp_liveshot</CPPLiveshot>
+      <A3Preview>imx471_default_preview_3a_wchat</A3Preview>
+      <A3Video>imx471_default_preview_3a_wchat</A3Video>
+      <CPPCustom>imx471_cpp_snapshot_4m_multiframe</CPPCustom>
+    </ChromatixName>
+    <ChromatixName sensor_resolution_index="1" special_mode_mask="OPPO_SPECIAL">     
+     <ISPSnapshot>imx471_isp_special_snapshot</ISPSnapshot>
+     <CPPSnapshot>imx471_special_snapshot_cpp</CPPSnapshot>
+     <A3Preview>imx471_3a_special_preview</A3Preview>
+    </ChromatixName>
+    <ChromatixName sensor_resolution_index="1" special_mode_mask="OPPO_PANORAMA">
+      <ISPPreview>imx471_snapshot_panorama</ISPPreview>
+      <ISPSnapshot>imx471_snapshot_panorama</ISPSnapshot>
+      <A3Preview>imx471_default_preview_3a_panorama</A3Preview>
+      <CPPSnapshot>imx471_cpp_snapshot_4m</CPPSnapshot>
+      <CPPPreview>imx471_cpp_preview_panorama</CPPPreview>
+      <CPPCustom>imx471_cpp_snapshot_4m_multiframe</CPPCustom>
+    </ChromatixName>
+    <ChromatixName sensor_resolution_index="1" special_mode_mask="FLASH">
+      <CPPSnapshot>imx471_cpp_snapshot_4m_flash</CPPSnapshot>
+      <CPPCustom>imx471_cpp_snapshot_4m_multiframe_flash</CPPCustom>
+    </ChromatixName>
+    <ChromatixName sensor_resolution_index="1" special_mode_mask="OPPO_SIZE_VGA">
+      <A3Preview>imx471_3a_special_preview</A3Preview>
+      <ISPSnapshot>imx471_isp_special_snapshot</ISPSnapshot>
+      <ISPPreview>imx471_isp_special_snapshot</ISPPreview>
+      <CPPPreview>imx471_cpp_preview_480p</CPPPreview>
+      <CPPVideo>imx471_cpp_preview_480p</CPPVideo>
+      <CPPSnapshot>imx471_cpp_snapshot_4m_otherapk</CPPSnapshot>
+    </ChromatixName>
+    <ChromatixName sensor_resolution_index="1" special_mode_mask="OPPO_SIZE_720P">
+      <A3Preview>imx471_3a_special_preview</A3Preview> 
+      <ISPPreview>imx471_isp_special_snapshot</ISPPreview>
+      <ISPSnapshot>imx471_isp_special_snapshot</ISPSnapshot>
+      <CPPPreview>imx471_cpp_preview_720p_otherapk</CPPPreview>
+      <CPPVideo>imx471_cpp_preview_720p_otherapk</CPPVideo>
+      <CPPSnapshot>imx471_cpp_snapshot_720p_otherapk</CPPSnapshot>
+    </ChromatixName>
+    <ChromatixName sensor_resolution_index="1" special_mode_mask="OPPO_SIZE_1080P">
+      <A3Preview>imx471_3a_special_preview</A3Preview> 
+      <ISPPreview>imx471_isp_special_snapshot</ISPPreview>
+      <ISPSnapshot>imx471_isp_special_snapshot</ISPSnapshot>
+      <CPPPreview>imx471_cpp_preview_1080p_otherapk</CPPPreview>
+      <CPPVideo>imx471_cpp_preview_1080p_otherapk</CPPVideo>
+      <CPPSnapshot>imx471_cpp_snapshot_1080p_otherapk</CPPSnapshot>
+    </ChromatixName>
+    <ChromatixName sensor_resolution_index="1" special_mode_mask="OPPO_VIDEO_720P">
+      <A3Preview>imx471_default_video_3a</A3Preview>      
+      <CPPPreview>imx471_cpp_preview_720p</CPPPreview>
+      <CPPVideo>imx471_cpp_preview_720p</CPPVideo>
+      <CPPSnapshot>imx471_cpp_snapshot_720p</CPPSnapshot>
+    </ChromatixName>
+    <ChromatixName sensor_resolution_index="1" special_mode_mask="OPPO_VIDEO_1080P">
+      <A3Preview>imx471_default_video_3a</A3Preview>     
+      <CPPPreview>imx471_cpp_preview_1080p</CPPPreview>
+      <CPPVideo>imx471_cpp_preview_1080p</CPPVideo>
+      <CPPSnapshot>imx471_cpp_snapshot_1080p</CPPSnapshot>
+    </ChromatixName>
+    <ChromatixName sensor_resolution_index="1" special_mode_mask="OPPO_FACEUNLOCK">
+      <ISPCommon>imx471_common_faceunlock</ISPCommon>
+      <ISPPreview>imx471_preview_faceunlock</ISPPreview>
+      <A3Preview>imx471_default_preview_3a_faceunlock</A3Preview>
+      <CPPPreview>imx471_cpp_preview_faceunlock_480p</CPPPreview>
+    </ChromatixName>
+  </ResolutionChromatixInfo>
+</ChromatixConfigurationRoot>
