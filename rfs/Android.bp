@@ -1,0 +1,2 @@
+// A5 selects the verified existing hardware/qcom-caf/common RFS modules.
+// Do not define duplicate install_symlink targets in this namespace.
