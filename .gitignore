@@ -2,5 +2,5 @@ __pycache__/
 *.py[cod]
 *.log
 out/
-*.img
-*.zip
+/*.img
+/*.zip
