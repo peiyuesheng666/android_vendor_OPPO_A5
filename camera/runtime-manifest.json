@@ -1,0 +1,197 @@
+[
+  {
+    "origin": "vendor/lib/liboppocamalgo_daemon.so",
+    "path": "proprietary/lib/pbam00-camera/libpbam00_camera_legacy_oppocamalgo_daemon.so",
+    "needed": [
+      "libc++.so",
+      "libc.so",
+      "libdl.so",
+      "liblog.so",
+      "libm.so",
+      "libpbam00_camera_legacy_binder.so",
+      "libpbam00_camera_legacy_camera_core_hwi.so",
+      "libpbam00_camera_legacy_cutils.so",
+      "libpbam00_camera_legacy_oppoalgolib.so",
+      "libpbam00_camera_legacy_utils.so"
+    ]
+  },
+  {
+    "origin": "vendor/lib/liboppoalgolib.so",
+    "path": "proprietary/lib/pbam00-camera/libpbam00_camera_legacy_oppoalgolib.so",
+    "needed": [
+      "libc++.so",
+      "libc.so",
+      "libdl.so",
+      "liblog.so",
+      "libm.so",
+      "libpbam00_camera_legacy_base.so",
+      "libpbam00_camera_legacy_binder.so",
+      "libpbam00_camera_legacy_cutils.so",
+      "libpbam00_camera_legacy_utils.so"
+    ]
+  },
+  {
+    "origin": "vendor/lib/libcamera_core_hwi.so",
+    "path": "proprietary/lib/pbam00-camera/libpbam00_camera_legacy_camera_core_hwi.so",
+    "needed": [
+      "libEGL.so",
+      "libGLESv2.so",
+      "libc++.so",
+      "libc.so",
+      "libdl.so",
+      "liblog.so",
+      "libm.so",
+      "libpbam00_camera_legacy_PolarrRender.so",
+      "libpbam00_camera_legacy_cutils.so",
+      "libpbam00_camera_legacy_mpbase.so",
+      "libpbam00_camera_legacy_ocam_common.so",
+      "libpbam00_camera_legacy_stface_fd_api.so",
+      "libpbam00_camera_legacy_utils.so"
+    ]
+  },
+  {
+    "origin": "vendor/lib/libocam_common.so",
+    "path": "proprietary/lib/pbam00-camera/libpbam00_camera_legacy_ocam_common.so",
+    "needed": [
+      "libc++.so",
+      "libc.so",
+      "libdl.so",
+      "libexif.so",
+      "libjpeg.so",
+      "liblog.so",
+      "libm.so",
+      "libpbam00_camera_legacy_cutils.so",
+      "libpbam00_camera_legacy_utils.so"
+    ]
+  },
+  {
+    "origin": "vendor/lib/libstface_fd_api.so",
+    "path": "proprietary/lib/pbam00-camera/libpbam00_camera_legacy_stface_fd_api.so",
+    "needed": [
+      "libc.so",
+      "libdl.so",
+      "liblog.so",
+      "libm.so",
+      "libz.so"
+    ]
+  },
+  {
+    "origin": "vendor/lib/libmpbase.so",
+    "path": "proprietary/lib/pbam00-camera/libpbam00_camera_legacy_mpbase.so",
+    "needed": [
+      "libc.so"
+    ]
+  },
+  {
+    "origin": "vendor/lib/libPolarrRender.so",
+    "path": "proprietary/lib/pbam00-camera/libpbam00_camera_legacy_PolarrRender.so",
+    "needed": [
+      "libEGL.so",
+      "libGLESv3.so",
+      "libandroid.so",
+      "libc.so",
+      "libdl.so",
+      "liblog.so",
+      "libm.so",
+      "libstdc++.so"
+    ]
+  },
+  {
+    "origin": "system/lib/libbinder.so",
+    "path": "proprietary/lib/pbam00-camera/libpbam00_camera_legacy_binder.so",
+    "needed": [
+      "libc++.so",
+      "libc.so",
+      "libdl.so",
+      "liblog.so",
+      "libm.so",
+      "libpbam00_camera_legacy_base.so",
+      "libpbam00_camera_legacy_cutils.so",
+      "libpbam00_camera_legacy_utils.so"
+    ]
+  },
+  {
+    "origin": "system/lib/libcutils.so",
+    "path": "proprietary/lib/pbam00-camera/libpbam00_camera_legacy_cutils.so",
+    "needed": [
+      "libc++.so",
+      "libc.so",
+      "libdl.so",
+      "liblog.so",
+      "libm.so"
+    ]
+  },
+  {
+    "origin": "system/lib/libutils.so",
+    "path": "proprietary/lib/pbam00-camera/libpbam00_camera_legacy_utils.so",
+    "needed": [
+      "libc++.so",
+      "libc.so",
+      "libdl.so",
+      "liblog.so",
+      "libm.so",
+      "libpbam00_camera_legacy_backtrace.so",
+      "libpbam00_camera_legacy_cutils.so",
+      "libvndksupport.so"
+    ]
+  },
+  {
+    "origin": "system/lib/libbase.so",
+    "path": "proprietary/lib/pbam00-camera/libpbam00_camera_legacy_base.so",
+    "needed": [
+      "libc++.so",
+      "libc.so",
+      "libdl.so",
+      "liblog.so",
+      "libm.so"
+    ]
+  },
+  {
+    "origin": "system/lib/libbacktrace.so",
+    "path": "proprietary/lib/pbam00-camera/libpbam00_camera_legacy_backtrace.so",
+    "needed": [
+      "libc++.so",
+      "libc.so",
+      "libdl.so",
+      "liblog.so",
+      "libm.so",
+      "libpbam00_camera_legacy_base.so",
+      "libpbam00_camera_legacy_unwind.so"
+    ]
+  },
+  {
+    "origin": "system/lib/libunwind.so",
+    "path": "proprietary/lib/pbam00-camera/libpbam00_camera_legacy_unwind.so",
+    "needed": [
+      "libc.so",
+      "libdl.so",
+      "libm.so",
+      "libpbam00_camera_legacy_lzma.so"
+    ]
+  },
+  {
+    "origin": "system/lib/liblzma.so",
+    "path": "proprietary/lib/pbam00-camera/libpbam00_camera_legacy_lzma.so",
+    "needed": [
+      "libc.so",
+      "libdl.so",
+      "libm.so"
+    ]
+  },
+  {
+    "origin": "vendor/bin/oppoalgo_daemon",
+    "path": "proprietary/bin/oppoalgo_daemon",
+    "needed": [
+      "libc++.so",
+      "libc.so",
+      "libdl.so",
+      "liblog.so",
+      "libm.so",
+      "libpbam00_camera_binder_global.so",
+      "libpbam00_camera_legacy_binder.so",
+      "libpbam00_camera_legacy_cutils.so",
+      "libpbam00_camera_legacy_oppocamalgo_daemon.so",
+      "libpbam00_camera_legacy_utils.so"
+    ]
+  }
+]
