@@ -9,7 +9,7 @@ e892337e39b4f558f38bb8f5ea89b9a0099f215961a978b67f18de445c3cf030  proprietary/bi
 e30d9fa5ddfc18a058837bc46329b27e9a9b0df6a981214176a0a438f2598abf  proprietary/bin/hw/android.hardware.keymaster@3.0-service-qti
 a3c0ea6c907d3af6c686726daa17917fe5dc9a7f62577f94cc5d821f0d3598f0  proprietary/bin/hw/android.hardware.sensors@1.0-service
 542582f8be5e0514604d0b843c2e5b577db0474c64d508054750872cc6a4a88a  proprietary/bin/hw/android.hardware.thermal@1.0-service
-0513c4a9eda3780b33c99386ff5f003adc3c056d9d86bfc019c91c54d3d4bf90  proprietary/bin/hw/android.hardware.wifi@1.0-service
+1e6e915b02deb7525489b62f4e458293f7037fb4d6a25878ed1a85d09c35973a  proprietary/bin/hw/android.hardware.wifi@1.0-service
 20f237710a2eb3aa33fa811cf76355e749bb67dcef4a01344067a97826d959dc  proprietary/bin/hw/rild
 fc7dbd79f9c6a83a5964097914df947562ef1f656bf1e55fdec6c5f31d65d5ce  proprietary/bin/hw/vendor.qti.gnss@1.0-service
 e16f9c0dddea856590ff1022654cafaf7ccfd505120d3064127a4f8a41a794c6  proprietary/bin/hw/vendor.qti.hardware.perf@1.0-service

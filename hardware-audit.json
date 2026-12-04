@@ -16,7 +16,17 @@
     "bin/hw/android.hardware.wifi@1.0-service": {
       "add_needed": [
         "libpbam00_legacybase.so",
-        "libpbam00_legacyhidl.so"
+        "libpbam00_legacyhidl.so",
+        "libpbam00_wcn36xx_loader.so"
+      ]
+    },
+    "bin/sensors.qcom": {
+      "byte_replacements": [
+        {
+          "count": 2,
+          "new": "/mnt/sns/sensors",
+          "old": "/persist/sensors"
+        }
       ]
     },
     "bin/tftp_server": {
@@ -182,6 +192,15 @@
         "libpbam00_qmi_qrtr.so"
       ]
     },
+    "lib/libsensor1.so": {
+      "byte_replacements": [
+        {
+          "count": 2,
+          "new": "/mnt/sns/sensors",
+          "old": "/persist/sensors"
+        }
+      ]
+    },
     "lib/vendor.qti.gnss@1.0_vendor.so": {
       "add_needed": [
         "libpbam00_legacyhidl.so"
@@ -227,6 +246,15 @@
         "libpbam00_perfrelease.so"
       ]
     },
+    "lib64/libsensor1.so": {
+      "byte_replacements": [
+        {
+          "count": 2,
+          "new": "/mnt/sns/sensors",
+          "old": "/persist/sensors"
+        }
+      ]
+    },
     "lib64/libwifi-hal.so": {
       "add_needed": [
         "libpbam00_legacybase.so"
@@ -235,33 +263,6 @@
     "lib64/vendor.qti.gnss@1.0_vendor.so": {
       "add_needed": [
         "libpbam00_legacyhidl.so"
-      ]
-    },
-    "bin/sensors.qcom": {
-      "byte_replacements": [
-        {
-          "old": "/persist/sensors",
-          "new": "/mnt/sns/sensors",
-          "count": 2
-        }
-      ]
-    },
-    "lib/libsensor1.so": {
-      "byte_replacements": [
-        {
-          "old": "/persist/sensors",
-          "new": "/mnt/sns/sensors",
-          "count": 2
-        }
-      ]
-    },
-    "lib64/libsensor1.so": {
-      "byte_replacements": [
-        {
-          "old": "/persist/sensors",
-          "new": "/mnt/sns/sensors",
-          "count": 2
-        }
       ]
     }
   },
@@ -13864,6 +13865,7 @@
       "libnl.so",
       "libpbam00_legacybase.so",
       "libpbam00_legacyhidl.so",
+      "libpbam00_wcn36xx_loader.so",
       "libutils.so",
       "libwifi-hal.so",
       "libwifi-system-iface.so"
@@ -23627,6 +23629,9 @@
     ],
     "64:libpbam00_tftp_qrtr.so": [
       "bin/tftp_server"
+    ],
+    "64:libpbam00_wcn36xx_loader.so": [
+      "bin/hw/android.hardware.wifi@1.0-service"
     ],
     "64:libpower.so": [
       "lib64/sensors.ssc.so"

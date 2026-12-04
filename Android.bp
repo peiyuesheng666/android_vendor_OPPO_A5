@@ -157,7 +157,7 @@ cc_prebuilt_binary {
     system_shared_libs: [],
     check_elf_files: true,
     srcs: ["proprietary/bin/hw/android.hardware.wifi@1.0-service"],
-    shared_libs: ["android.hardware.wifi@1.0", "android.hardware.wifi@1.1", "libbase", "libc", "libc++", "libcutils", "libdl", "libhidlbase", "libhidltransport", "liblog", "libm", "libnl", "libpbam00_legacybase", "libpbam00_legacyhidl", "libutils", "libwifi-hal", "libwifi-system-iface"],
+    shared_libs: ["android.hardware.wifi@1.0", "android.hardware.wifi@1.1", "libbase", "libc", "libc++", "libcutils", "libdl", "libhidlbase", "libhidltransport", "liblog", "libm", "libnl", "libpbam00_legacybase", "libpbam00_legacyhidl", "libpbam00_wcn36xx_loader", "libutils", "libwifi-hal", "libwifi-system-iface"],
     relative_install_path: "hw",
 }
 
